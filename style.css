@@ -1,0 +1,353 @@
+/* ============================================
+   RESET E CONFIGURAÇÕES BASE
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Variáveis CSS */
+:root {
+    --cor-texto: #000;
+    --cor-fundo: #fff;
+    --espacamento: 1rem;
+    --fonte-principal: 'Helvetica Neue', Arial, sans-serif;
+}
+
+body {
+    font-family: var(--fonte-principal);
+    line-height: 1.6;
+    color: var(--cor-texto);
+}
+
+/* ============================================
+   ACESSIBILIDADE
+   ============================================ */
+
+/* Skip Link - permite pular para conteúdo principal */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: #000;
+    color: #fff;
+    padding: 8px;
+    text-decoration: none;
+    z-index: 100;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+/* Oculta visualmente mas mantém acessível para leitores de tela */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+
+header {
+    background: #fff;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+}
+
+/* ============================================
+   NAVEGAÇÃO
+   ============================================ */
+
+nav ul {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--cor-texto);
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: opacity 0.3s;
+}
+
+nav a:hover,
+nav a:focus {
+    opacity: 0.6;
+    outline: 2px solid #000;
+    outline-offset: 4px;
+}
+
+/* ============================================
+   GRID DE MARCAS
+   ============================================ */
+
+.brands-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    min-height: calc(100vh - 80px);
+}
+
+.brand-section {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+}
+
+/* Overlay para melhorar legibilidade do texto */
+.brand-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.brand-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 2rem;
+}
+
+.brand-logo {
+    font-size: 2.5rem;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    margin-bottom: 2rem;
+}
+
+.brand-links {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    letter-spacing: 0.15em;
+}
+
+.brand-links a {
+    color: #fff;
+    text-decoration: none;
+    text-transform: uppercase;
+    padding: 0.5rem 1rem;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s;
+}
+
+.brand-links a:hover,
+.brand-links a:focus {
+    border-bottom-color: #fff;
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+}
+
+.divider {
+    color: #fff;
+    opacity: 0.5;
+}
+
+/* ============================================
+   BACKGROUNDS DAS MARCAS
+   Substitua por imagens reais no projeto final
+   ============================================ */
+
+#giorgio {
+    background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><rect fill="%23333" width="800" height="600"/></svg>');
+}
+
+#emporio {
+    background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><rect fill="%23555" width="800" height="600"/></svg>');
+}
+
+#ea7 {
+    background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><rect fill="%23447" width="800" height="600"/></svg>');
+}
+
+#exchange {
+    background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><rect fill="%23585" width="800" height="600"/></svg>');
+}
+
+/* ============================================
+   NEWSLETTER
+   ============================================ */
+
+.newsletter {
+    background: #f5f5f5;
+    padding: 3rem 2rem;
+    text-align: center;
+}
+
+.newsletter h2 {
+    font-size: 1.2rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+}
+
+.newsletter-form {
+    max-width: 500px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+}
+
+.newsletter-form input {
+    flex: 1;
+    padding: 1rem;
+    border: 1px solid #ccc;
+    border-right: none;
+    font-size: 0.9rem;
+}
+
+.newsletter-form input:focus {
+    outline: 2px solid #000;
+    outline-offset: -2px;
+}
+
+.newsletter-form button {
+    padding: 1rem 2rem;
+    background: #000;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: background 0.3s;
+}
+
+.newsletter-form button:hover,
+.newsletter-form button:focus {
+    background: #333;
+    outline: 2px solid #000;
+    outline-offset: 2px;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
+footer {
+    background: #000;
+    color: #fff;
+    padding: 3rem 2rem;
+}
+
+.footer-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+.footer-section h3 {
+    font-size: 0.9rem;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.85rem;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+    display: inline-block;
+    padding: 0.3rem 0;
+}
+
+.footer-section a:hover,
+.footer-section a:focus {
+    opacity: 1;
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+/* ============================================
+   MEDIA QUERIES - RESPONSIVIDADE
+   ============================================ */
+
+/* Tablet - 768px */
+@media (min-width: 768px) {
+    .brands-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .brand-section {
+        min-height: 70vh;
+    }
+
+    .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    nav ul {
+        gap: 3rem;
+    }
+}
+
+/* Desktop - 1024px */
+@media (min-width: 1024px) {
+    .brand-logo {
+        font-size: 3rem;
+    }
+
+    .footer-content {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .newsletter-form {
+        max-width: 600px;
+    }
+}
+
+/* Desktop Grande - 1440px */
+@media (min-width: 1440px) {
+    .brand-section {
+        min-height: 50vh;
+    }
+}
